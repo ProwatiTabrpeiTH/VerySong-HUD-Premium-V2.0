@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VerySong HUD Premium V1.0</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Sarabun:wght@300;400;600;700&display=swap');
+
+  :root {
+    --bg-deep: #040d1a;
+    --bg-card: #071528;
+    --bg-card2: #0a1c35;
+    --accent: #00e5ff;
+    --accent2: #00b4d8;
+    --accent-glow: rgba(0,229,255,0.3);
+    --gold: #ffd700;
+    --red: #ff3355;
+    --green: #00ff88;
+    --purple: #a855f7;
+    --border: rgba(0,229,255,0.2);
+    --text: #cce7f5;
+    --text-dim: #5a8099;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg-deep);
+    font-family: 'Sarabun', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== LOGIN OVERLAY ===== */
+  #loginOverlay {
+    position: fixed; inset: 0;
+    background: linear-gradient(135deg, #020b18 0%, #040d1a 50%, #071020 100%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .login-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 32px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 0 40px rgba(0,229,255,0.15), 0 0 80px rgba(0,100,180,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .login-logo {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .login-logo .brand {
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px var(--accent-glow);
+    line-height: 1.3;
+  }
+
+  .login-logo .sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    letter-spacing: 3px;
+  }
+
+  .login-logo .by {
+    font-size: 11px;
+    color: var(--gold);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .login-field {
+    margin-bottom: 16px;
+  }
+
+  .login-field label {
+    display: block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .login-field input {
+    width: 100%;
+    background: rgba(0,229,255,0.05);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .login-field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(0,229,255,0.2);
+  }
+
+  .login-field input::placeholder { color: var(--text-dim); }
+
+  #loginError {
+    color: var(--red);
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 12px;
+    min-height: 18px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .btn-login {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #0077aa, #00b4d8);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,180,216,0.3);
+  }
+
+  .btn-login:hover {
+    background: linear-gradient(135deg, #0099cc, #00e5ff);
+    box-shadow: 0 4px 30px rgba(0,229,255,0.4);
+    transform: translateY(-1px);
+  }
+
+  /* ===== MAIN PANEL ===== */
+  #mainPanel { display: none; }
+
+  .panel-header {
+    background: linear-gradient(180deg, #071528 0%, #040d1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+
+  .header-brand {
+    font-family: 'Orbitron', monospace;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(0,229,255,0.5);
+    line-height: 1.4;
+  }
+
+  .header-version {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 4px;
+    margin-top: 2px;
+  }
+
+  .header-by {
+    font-size: 10px;
+    color: var(--gold);
+    margin-top: 3px;
+    font-weight: 600;
+  }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 16px 16px 0;
+    overflow-x: auto;
+  }
+
+  .tabs::-webkit-scrollbar { height: 3px; }
+  .tabs::-webkit-scrollbar-track { background: transparent; }
+  .tabs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 10px 18px;
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+    color: var(--text-dim);
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--bg-deep);
+    border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(0,229,255,0.4);
+  }
+
+  .tab-btn:hover:not(.active) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ===== TAB CONTENT ===== */
+  .tab-content { display: none; padding: 16px; }
+  .tab-content.active { display: block; }
+
+  /* ===== SECTION ===== */
+  .section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), transparent);
+    border-radius: 12px 0 0 12px;
+  }
+
+  .section-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-left: 8px;
+  }
+
+  /* ===== TOGGLE ROW ===== */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,229,255,0.07);
+  }
+
+  .toggle-row:last-child { border-bottom: none; }
+
+  .toggle-info { flex: 1; }
+
+  .toggle-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .toggle-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+    letter-spacing: 1px;
+  }
+
+  .tag-green { background: rgba(0,255,136,0.15); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
+  .tag-red { background: rgba(255,51,85,0.15); color: var(--red); border: 1px solid rgba(255,51,85,0.3); }
+  .tag-cyan { background: rgba(0,229,255,0.15); color: var(--accent); border: 1px solid rgba(0,229,255,0.3); }
+  .tag-purple { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
+  .tag-gold { background: rgba(255,215,0,0.15); color: var(--gold); border: 1px solid rgba(255,215,0,0.3); }
+
+  /* ===== CUSTOM TOGGLE ===== */
+  .toggle-switch {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+  .toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    left: 3px; top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: all 0.3s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+
+  input:checked + .toggle-slider {
+    background: rgba(0,229,255,0.2);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(0,229,255,0.3);
+  }
+
+  input:checked + .toggle-slider::before {
+    transform: translateX(24px);
+    background: var(--accent);
+  }
+
+  /* ===== SLIDER ROW ===== */
+  .slider-row {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,229,255,0.07);
+  }
+
+  .slider-row:last-child { border-bottom: none; }
+
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .slider-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .slider-value {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    background: rgba(0,229,255,0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,229,255,0.25);
+    min-width: 58px;
+    text-align: center;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(0,229,255,0.15);
+    border-radius: 6px;
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,229,255,0.5);
+    border: 2px solid var(--bg-deep);
+  }
+
+  /* ===== SELECT ===== */
+  .select-field {
+    width: 100%;
+    background: rgba(0,229,255,0.05);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 6 5-6' stroke='%2300e5ff' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  .select-field option { background: #071528; color: #cce7f5; }
+
+  /* ===== DPI DISPLAY ===== */
+  .dpi-display {
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  .dpi-number {
+    font-family: 'Orbitron', monospace;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(0,229,255,0.5);
+    letter-spacing: 4px;
+    line-height: 1;
+  }
+
+  .dpi-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 4px;
+    margin-top: 4px;
+  }
+
+  /* ===== AIM HELPER ===== */
+  .aim-helper-section { margin-bottom: 14px; }
+
+  .aim-level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .aim-level-btn {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .aim-level-btn.selected {
+    border-color: var(--accent);
+    background: rgba(0,229,255,0.1);
+    box-shadow: 0 0 16px rgba(0,229,255,0.25);
+  }
+
+  .aim-level-btn .mannequin {
+    width: 48px;
+    height: 80px;
+    margin: 0 auto 8px;
+    position: relative;
+  }
+
+  .aim-level-btn .lv-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 1px;
+  }
+
+  .aim-level-btn .lv-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .aim-level-btn.selected .lv-label { color: var(--accent); }
+  .aim-level-btn.selected .lv-desc { color: var(--text); }
+
+  /* ===== MANNEQUIN SVG ===== */
+  .mannequin-svg { width: 48px; height: 80px; }
+
+  /* ===== AIM SLIDER ===== */
+  .aim-helper-slider .slider-value { background: rgba(255,51,85,0.1); color: var(--red); border-color: rgba(255,51,85,0.3); }
+  .aim-helper-slider input[type="range"] { background: rgba(255,51,85,0.2); }
+  .aim-helper-slider input[type="range"]::-webkit-slider-thumb {
+    background: var(--red);
+    box-shadow: 0 0 10px rgba(255,51,85,0.5);
+  }
+
+  /* ===== ENTER GAME BTN ===== */
+  .btn-enter-game {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin: 16px 0 8px;
+    background: linear-gradient(135deg, #003a6e, #0077aa, #00b4d8);
+    border: 1px solid rgba(0,229,255,0.4);
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 30px rgba(0,150,200,0.3);
+    line-height: 1.5;
+  }
+
+  .btn-enter-game:hover {
+    box-shadow: 0 6px 40px rgba(0,229,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-enter-game span { display: block; font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 3px; font-family: 'Sarabun', sans-serif; font-weight: 400; letter-spacing: 1px; }
+
+  /* ===== SHIELD STATUS ===== */
+  .shield-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 4px;
+  }
+
+  .status-item { flex: 1; text-align: center; }
+
+  .status-key {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .status-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .status-val.low { color: var(--green); text-shadow: 0 0 12px rgba(0,255,136,0.4); }
+  .status-val.pct { color: var(--accent); text-shadow: 0 0 12px rgba(0,229,255,0.4); }
+
+  .status-divider { width: 1px; height: 40px; background: var(--border); }
+
+  /* ===== TOAST ===== */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    z-index: 9000;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 4px 30px rgba(0,229,255,0.2);
+    white-space: nowrap;
+  }
+
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 400px) {
+    .header-brand { font-size: 12px; }
+    .tab-btn { padding: 8px 12px; font-size: 9px; }
+    .dpi-number { font-size: 34px; }
+    .aim-level-grid { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN OVERLAY ===== -->
+<div id="loginOverlay">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="brand">VerySong HUD<br>Premium V1.0</div>
+      <div class="sub">● PANEL SYSTEM ●</div>
+      <div class="by">By Prowati_TabrpeiTH</div>
+    </div>
+    <div class="login-field">
+      <label>USERNAME</label>
+      <input type="text" id="inputUser" placeholder="Enter username" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label>PASSWORD</label>
+      <input type="password" id="inputPass" placeholder="Enter password">
+    </div>
+    <div class="login-field">
+      <label>UNLOCK CODE</label>
+      <input type="text" id="inputCode" placeholder="Enter unlock code" autocomplete="off" style="letter-spacing:2px;">
+    </div>
+    <div id="loginError">&nbsp;</div>
+    <button class="btn-login" onclick="doLogin()">ENTER PANEL</button>
+  </div>
+</div>
+
+<!-- ===== MAIN PANEL ===== -->
+<div id="mainPanel">
+
+  <div class="panel-header">
+    <div class="header-brand">VerySong HUD Premium V1.0</div>
+    <div class="header-version">● PANEL SYSTEM V1.0 ●</div>
+    <div class="header-by">By Prowati_TabrpeiTH</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('gameplay', this)">⚙ GAMEPLAY</button>
+    <button class="tab-btn" onclick="switchTab('aimhelper', this)">🎯 AIM HELPER</button>
+    <button class="tab-btn" onclick="switchTab('protect', this)">🛡 PROTECT</button>
+  </div>
+
+  <!-- ===== GAMEPLAY TAB ===== -->
+  <div id="tab-gameplay" class="tab-content active">
+
+    <!-- PERFORMANCE -->
+    <div class="section">
+      <div class="section-title">▌ PERFORMANCE</div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span class="slider-label">ดูดหัว</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="toggle-tag tag-cyan">100%</span>
+            <span class="slider-value" id="val-headsnap">70%</span>
+          </div>
+        </div>
+        <input type="range" min="1" max="100" value="70" oninput="updateSlider('headsnap',this.value)">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span class="slider-label">ช่วยลาก</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="toggle-tag tag-cyan">100</span>
+            <span class="slider-value" id="val-drag">50%</span>
+          </div>
+        </div>
+        <input type="range" min="1" max="100" value="50" oninput="updateSlider('drag',this.value)">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span class="slider-label">จอไว</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="toggle-tag tag-cyan">100%</span>
+            <span class="slider-value" id="val-screen">70%</span>
+          </div>
+        </div>
+        <input type="range" min="1" max="100" value="70" oninput="updateSlider('screen',this.value)">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span class="slider-label">ล็อก</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="toggle-tag tag-cyan">100%</span>
+            <span class="slider-value" id="val-lock">70%</span>
+          </div>
+        </div>
+        <input type="range" min="1" max="100" value="70" oninput="updateSlider('lock',this.value)">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span class="slider-label">แก้หน่วง</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="toggle-tag tag-cyan">100%</span>
+            <span class="slider-value" id="val-lag">30%</span>
+          </div>
+        </div>
+        <input type="range" min="1" max="100" value="30" oninput="updateSlider('lag',this.value)">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <span class="slider-label">ยิงตัวขึ้นหัว</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="toggle-tag tag-red">100%</span>
+            <span class="slider-value" id="val-headshot">50%</span>
+          </div>
+        </div>
+        <input type="range" min="1" max="100" value="50" oninput="updateSlider('headshot',this.value)">
+      </div>
+
+    </div>
+
+    <!-- EXTRA FEATURES -->
+    <div class="section">
+      <div class="section-title">▌ EXTRA FEATURES</div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">ล็อกตัว</span>
+          <span class="toggle-tag tag-gold">เฉพาะสไน</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tog-bodylock">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">กินเห็ดอัตโนมัติ</span>
+          <span c
