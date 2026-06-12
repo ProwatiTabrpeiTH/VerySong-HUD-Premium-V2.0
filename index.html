@@ -742,4 +742,383 @@
       <div class="toggle-row">
         <div class="toggle-info">
           <span class="toggle-label">กินเห็ดอัตโนมัติ</span>
-          <span c
+          <span class="toggle-tag tag-green">AUTO</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tog-automush">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">วาปหาเห็ดอัตโนมัติ</span>
+          <span class="toggle-tag tag-purple">AUTO</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tog-teleport">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+    </div>
+
+    <!-- DEVICE MODEL -->
+    <div class="section">
+      <div class="section-title">▌ DEVICE MODEL</div>
+      <div style="font-size:13px;color:var(--text-dim);margin-bottom:10px;">เลือกรุ่นโทรศัพท์</div>
+      <select class="select-field" id="deviceSelect">
+        <option value="">— SELECT DEVICE —</option>
+        <optgroup label="── Xiaomi / Redmi ──">
+          <option>Redmi Note 14</option>
+          <option>Redmi Note 14 Pro</option>
+          <option>Redmi Note 14 Pro+</option>
+          <option>Redmi Note 13 Pro</option>
+          <option>Redmi Note 13</option>
+          <option>Redmi Note 12</option>
+          <option>Xiaomi 14</option>
+          <option>Xiaomi 14 Ultra</option>
+          <option>POCO X6 Pro</option>
+          <option>POCO F6 Pro</option>
+        </optgroup>
+        <optgroup label="── ASUS ROG Phone ──">
+          <option>ASUS ROG Phone 8 Pro</option>
+          <option>ASUS ROG Phone 8</option>
+          <option>ASUS ROG Phone 7 Ultimate</option>
+          <option>ASUS ROG Phone 7 Pro</option>
+          <option>ASUS ROG Phone 6 Pro</option>
+        </optgroup>
+        <optgroup label="── RedMagic ──">
+          <option>RedMagic 9S Pro</option>
+          <option>RedMagic 9 Pro+</option>
+          <option>RedMagic 9 Pro</option>
+          <option>RedMagic 8S Pro</option>
+          <option>RedMagic 8 Pro</option>
+          <option>RedMagic 7S Pro</option>
+          <option>RedMagic 6S Pro</option>
+          <option>RedMagic 11 Pro</option>
+        </optgroup>
+        <optgroup label="── Samsung ──">
+          <option>Samsung Galaxy S25 Ultra</option>
+          <option>Samsung Galaxy S25+</option>
+          <option>Samsung Galaxy S24 FE</option>
+          <option>Samsung Galaxy A56</option>
+          <option>Samsung Galaxy A36</option>
+          <option>Samsung Galaxy A16</option>
+        </optgroup>
+        <optgroup label="── OnePlus ──">
+          <option>OnePlus 13R</option>
+          <option>OnePlus 13</option>
+          <option>OnePlus 12R</option>
+          <option>OnePlus Ace 3V</option>
+        </optgroup>
+        <optgroup label="── Realme ──">
+          <option>Realme GT 6</option>
+          <option>Realme GT Neo 6</option>
+          <option>Realme 13 Pro+</option>
+          <option>Realme C65</option>
+        </optgroup>
+        <optgroup label="── vivo / iQOO ──">
+          <option>vivo X200 Pro</option>
+          <option>iQOO Z9 Turbo</option>
+          <option>iQOO 12</option>
+        </optgroup>
+        <optgroup label="── OPPO ──">
+          <option>OPPO Find X8 Pro</option>
+          <option>OPPO Reno 12 Pro</option>
+          <option>OPPO A60</option>
+        </optgroup>
+        <optgroup label="── iPhone ──">
+          <option>iPhone 16 Pro Max</option>
+          <option>iPhone 16 Pro</option>
+          <option>iPhone 15 Pro Max</option>
+          <option>iPhone 14 Pro</option>
+        </optgroup>
+        <optgroup label="── Other ──">
+          <option>Other / Custom</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <!-- DPI CONTROL -->
+    <div class="section">
+      <div class="section-title">▌ DPI CONTROL</div>
+      <div class="dpi-display">
+        <div class="dpi-number" id="dpiDisplay">800</div>
+        <div class="dpi-label">D P I</div>
+      </div>
+      <input type="range" min="400" max="1440" value="800" step="10"
+             oninput="document.getElementById('dpiDisplay').textContent=this.value"
+             style="margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-dim);margin-top:6px;">
+        <span>400</span><span>700</span><span>1000</span><span>1200</span><span>1440</span>
+      </div>
+    </div>
+
+    <button class="btn-enter-game" onclick="showToast('🎮 กำลังเข้าเกม Free Fire...')">
+      🎮 เข้าเกม FREE FIRE
+      <span>( Free Fire / Free Fire Max )</span>
+    </button>
+
+  </div>
+
+  <!-- ===== AIM HELPER TAB ===== -->
+  <div id="tab-aimhelper" class="tab-content">
+
+    <div class="section aim-helper-section">
+      <div class="section-title">▌ AIM HELPER — เลือกระดับ</div>
+
+      <div class="aim-level-grid">
+
+        <!-- Level 1 -->
+        <div class="aim-level-btn selected" id="aimLv1" onclick="selectAimLevel(1)">
+          <div class="mannequin">
+            <svg class="mannequin-svg" viewBox="0 0 48 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Body -->
+              <circle cx="24" cy="8" r="7" fill="#4a6f8a" stroke="#5a8099" stroke-width="1"/>
+              <rect x="16" y="18" width="16" height="22" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="8" y="18" width="8" height="18" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="32" y="18" width="8" height="18" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="17" y="40" width="7" height="24" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="24" y="40" width="7" height="24" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <!-- Aim circle: HEAD -->
+              <circle cx="24" cy="8" r="9" stroke="#ff3355" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.9"/>
+              <circle cx="24" cy="8" r="3" fill="rgba(255,51,85,0.3)"/>
+            </svg>
+          </div>
+          <div class="lv-label">LV.1</div>
+          <div class="lv-desc">วงกลม<br>ตรงหัว</div>
+        </div>
+
+        <!-- Level 2 -->
+        <div class="aim-level-btn" id="aimLv2" onclick="selectAimLevel(2)">
+          <div class="mannequin">
+            <svg class="mannequin-svg" viewBox="0 0 48 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="8" r="7" fill="#4a6f8a" stroke="#5a8099" stroke-width="1"/>
+              <rect x="16" y="18" width="16" height="22" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="8" y="18" width="8" height="18" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="32" y="18" width="8" height="18" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="17" y="40" width="7" height="24" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="24" y="40" width="7" height="24" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <!-- Aim circle: NECK -->
+              <circle cx="24" cy="17" r="6" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.9"/>
+              <circle cx="24" cy="17" r="2.5" fill="rgba(255,215,0,0.3)"/>
+            </svg>
+          </div>
+          <div class="lv-label">LV.2</div>
+          <div class="lv-desc">วงกลม<br>ตรงคอ</div>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="aim-level-btn" id="aimLv3" onclick="selectAimLevel(3)">
+          <div class="mannequin">
+            <svg class="mannequin-svg" viewBox="0 0 48 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="8" r="7" fill="#4a6f8a" stroke="#5a8099" stroke-width="1"/>
+              <rect x="16" y="18" width="16" height="22" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="8" y="18" width="8" height="18" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="32" y="18" width="8" height="18" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="17" y="40" width="7" height="24" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <rect x="24" y="40" width="7" height="24" rx="3" fill="#2a4a6a" stroke="#3a6080" stroke-width="1"/>
+              <!-- Aim: BODY BELOW NECK TO FEET -->
+              <rect x="5" y="20" width="38" height="58" rx="5" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3 2" fill="rgba(168,85,247,0.1)" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="lv-label">LV.3</div>
+          <div class="lv-desc">วงกลม<br>ลำตัว-เท้า</div>
+        </div>
+
+      </div>
+
+      <!-- Aim Helper Intensity -->
+      <div class="slider-row aim-helper-slider">
+        <div class="slider-header">
+          <span class="slider-label" style="color:var(--red);">Aim Helper ความแรง</span>
+          <span class="slider-value" id="val-aimpower" style="background:rgba(255,51,85,0.1);color:var(--red);border-color:rgba(255,51,85,0.3);">50%</span>
+        </div>
+        <input type="range" min="1" max="100" value="50"
+               oninput="updateSlider('aimpower',this.value)"
+               style="background:rgba(255,51,85,0.2);">
+      </div>
+
+    </div>
+
+    <!-- AIM CONTROLS -->
+    <div class="section">
+      <div class="section-title">▌ AIM CONTROLS</div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Aim Lock</span>
+          <span class="toggle-tag tag-cyan" style="font-size:9px;">Precisão avançada</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tog-aimlock">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">No Recoil</span>
+          <span class="toggle-tag tag-green" style="font-size:9px;">Diminui o espalhamento</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tog-norecoil">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Aim Stabilization</span>
+          <span class="toggle-tag tag-purple" style="font-size:9px;">Mira estabilizada</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tog-aimstab">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+    </div>
+
+    <button class="btn-enter-game" onclick="showToast('🎮 กำลังเข้าเกม Free Fire...')">
+      🎮 เข้าเกม FREE FIRE
+      <span>( Free Fire / Free Fire Max )</span>
+    </button>
+
+  </div>
+
+  <!-- ===== PROTECT TAB ===== -->
+  <div id="tab-protect" class="tab-content">
+
+    <div class="section">
+      <div class="section-title">▌ SECURITY SHIELD</div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">กันแบน</span>
+          <span class="toggle-tag tag-green">ANTI-BAN</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tog-antiban">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">กันดำ</span>
+          <span class="toggle-tag tag-red">ANTI-BLACK</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tog-antiblack">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">กันรายงาน</span>
+          <span class="toggle-tag tag-cyan">ANTI-REPORT</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="tog-antireport">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+    </div>
+
+    <div class="section">
+      <div class="section-title">▌ SHIELD STATUS</div>
+      <div class="shield-status">
+        <div class="status-item">
+          <span class="status-key">THREAT LEVEL</span>
+          <span class="status-val low">LOW</span>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-item">
+          <span class="status-key">PROTECTION</span>
+          <span class="status-val pct" id="shieldPct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-enter-game" onclick="showToast('🎮 กำลังเข้าเกม Free Fire...')">
+      🎮 เข้าเกม FREE FIRE
+      <span>( Free Fire / Free Fire Max )</span>
+    </button>
+
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ===== LOGIN =====
+function doLogin() {
+  const user = document.getElementById('inputUser').value.trim();
+  const pass = document.getElementById('inputPass').value.trim();
+  const code = document.getElementById('inputCode').value.trim();
+  const errEl = document.getElementById('loginError');
+
+  if (!user) { errEl.textContent = '⚠ กรุณาใส่ Username'; return; }
+  if (!pass) { errEl.textContent = '⚠ กรุณาใส่ Password'; return; }
+  if (code !== 'VS-O231PM') { errEl.textContent = '⛔ Unlock Code ไม่ถูกต้อง'; return; }
+
+  document.getElementById('loginOverlay').style.display = 'none';
+  document.getElementById('mainPanel').style.display = 'block';
+  showToast('✅ เข้าสู่ระบบสำเร็จ ยินดีต้อนรับ ' + user);
+}
+
+// Allow Enter key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginOverlay').style.display !== 'none') doLogin();
+});
+
+// ===== TABS =====
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== SLIDER =====
+function updateSlider(id, val) {
+  document.getElementById('val-' + id).textContent = val + '%';
+}
+
+// ===== AIM LEVEL =====
+function selectAimLevel(lv) {
+  [1,2,3].forEach(n => document.getElementById('aimLv'+n).classList.remove('selected'));
+  document.getElementById('aimLv'+lv).classList.add('selected');
+  const labels = ['','วงกลมตรงหัว','วงกลมตรงคอ','วงกลมลำตัว–เท้า'];
+  showToast('🎯 AIM LV.' + lv + ' — ' + labels[lv]);
+}
+
+// ===== SHIELD PROTECT =====
+function updateShield() {
+  let on = 0;
+  ['antiban','antiblack','antireport'].forEach(id => {
+    if (document.getElementById('tog-'+id).checked) on++;
+  });
+  document.getElementById('shieldPct').textContent = Math.round((on/3)*100) + '%';
+}
+
+document.querySelectorAll('#tab-protect input[type=checkbox]').forEach(cb => {
+  cb.addEventListener('change', updateShield);
+});
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
